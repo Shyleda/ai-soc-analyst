@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     max_upload_mb: int = Field(default=20, gt=0, le=200)
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "llama3.1:8b"
+    source_timezone: str = "UTC"  # for timestamps that carry no offset
+    day_first: bool = True  # 15-01-2026 rather than 01-15-2026
 
 
 @lru_cache

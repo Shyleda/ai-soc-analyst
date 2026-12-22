@@ -1,0 +1,10 @@
+[
+  {"EventID": 1, "UtcTime": "2026-01-15 10:00:01.000", "Computer": "LAB-PC", "User": "LAB\\alice",
+   "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+   "CommandLine": "powershell.exe -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA=="},
+  {"EventID": 3, "UtcTime": "2026-01-15 10:00:03.000", "Computer": "LAB-PC", "User": "LAB\\alice",
+   "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "SourceIp": "192.0.2.10", "DestinationIp": "203.0.113.50", "DestinationPort": "4444"},
+  {"UtcTime": "2026-01-15 10:00:04.000", "Image": "broken-record-without-event-id.exe"}
+]
