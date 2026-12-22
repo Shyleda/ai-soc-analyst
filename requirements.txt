@@ -1,0 +1,3 @@
+# Grows stage by stage. Runtime dependencies are listed in pyproject.toml.
+-e .
+pytest>=8

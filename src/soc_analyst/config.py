@@ -1,0 +1,34 @@
+"""Central, validated application configuration."""
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# src/soc_analyst/config.py -> project root (valid for an editable install)
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    """Values come from SOC_* environment variables, then .env, then defaults."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="SOC_",
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    data_dir: Path = PROJECT_ROOT / "data"
+    log_dir: Path = PROJECT_ROOT / "logs"
+    max_upload_mb: int = Field(default=20, gt=0, le=200)
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "llama3.1:8b"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Load settings once and reuse them."""
+    return Settings()
