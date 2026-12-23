@@ -2,7 +2,7 @@
 
 Explainable detection over Windows Event and Sysmon logs, with local LLM explanations.
 
-**Status:** Stage 6 of 12 (FastAPI backend).
+**Status:** Stage 7 of 12 (Ollama integration).
 
 ## Quick start (Windows PowerShell)
     py -3.12 -m venv .venv

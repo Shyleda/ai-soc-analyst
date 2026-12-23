@@ -11,14 +11,20 @@ from soc_analyst.api.repository import InMemoryRepository, StoredAnalysis
 from soc_analyst.api.schemas import AnalysisOut, EventOut, IncidentOut, Summary
 from soc_analyst.config import Settings, get_settings
 from soc_analyst.ingestion.models import IngestionError
+from soc_analyst.llm.analyst import explain
+from soc_analyst.llm.client import OllamaClient
+from soc_analyst.llm.schemas import Explanation
 from soc_analyst.logging_config import configure_logging
 from soc_analyst.pipeline import analyze
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None,
+               llm: OllamaClient | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings)
     repository = InMemoryRepository()
+    llm = llm or OllamaClient(settings.ollama_base_url, settings.ollama_model,
+                              settings.llm_timeout_seconds)
     app = FastAPI(title="AI-Powered SOC Analyst", version="0.1.0")
     # Rejects requests addressed to other host names (DNS rebinding).
     app.add_middleware(TrustedHostMiddleware,
@@ -64,6 +70,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                    limit: int = Query(100, ge=1, le=1000)) -> list[EventOut]:
         events = find(analysis_id).result.events[offset:offset + limit]
         return [EventOut.model_validate(e) for e in events]
+
+    @app.post("/api/analyses/{analysis_id}/incidents/{incident_id}/explain")
+    def explain_incident(analysis_id: str, incident_id: str) -> Explanation:
+        for incident in find(analysis_id).result.incidents:
+            if incident.incident_id == incident_id:
+                return explain(incident, llm)
+        raise HTTPException(404, "Incident not found")
 
     return app
 
