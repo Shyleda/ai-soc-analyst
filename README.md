@@ -2,7 +2,7 @@
 
 Explainable detection over Windows Event and Sysmon logs, with local LLM explanations.
 
-**Status:** Stage 3 of 12 (log normalization). Detection is not implemented yet.
+**Status:** Stage 4 of 12 (detection engine).
 
 ## Quick start (Windows PowerShell)
     py -3.12 -m venv .venv
