@@ -2,7 +2,7 @@
 
 Explainable detection over Windows Event and Sysmon logs, with local LLM explanations.
 
-**Status:** Stage 4 of 12 (detection engine).
+**Status:** Stage 5 of 12 (scoring and correlation).
 
 ## Quick start (Windows PowerShell)
     py -3.12 -m venv .venv

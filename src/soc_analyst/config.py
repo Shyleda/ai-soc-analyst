@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     ollama_model: str = "llama3.1:8b"
     source_timezone: str = "UTC"  # for timestamps that carry no offset
     day_first: bool = True  # 15-01-2026 rather than 01-15-2026
+    correlation_minutes: int = Field(default=10, gt=0, le=1440)
 
 
 @lru_cache
