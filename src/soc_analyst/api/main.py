@@ -16,6 +16,7 @@ from soc_analyst.llm.client import OllamaClient
 from soc_analyst.llm.schemas import Explanation
 from soc_analyst.logging_config import configure_logging
 from soc_analyst.pipeline import analyze
+from soc_analyst.rag.knowledge import KnowledgeBase
 
 
 def create_app(settings: Settings | None = None,
@@ -29,6 +30,8 @@ def create_app(settings: Settings | None = None,
     # Rejects requests addressed to other host names (DNS rebinding).
     app.add_middleware(TrustedHostMiddleware,
                        allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+    knowledge = KnowledgeBase(settings.knowledge_dir, settings.embedding_model)
 
     def find(analysis_id: str) -> StoredAnalysis:
         if item := repository.get(analysis_id):
@@ -75,7 +78,7 @@ def create_app(settings: Settings | None = None,
     def explain_incident(analysis_id: str, incident_id: str) -> Explanation:
         for incident in find(analysis_id).result.incidents:
             if incident.incident_id == incident_id:
-                return explain(incident, llm)
+                return explain(incident, llm, knowledge)
         raise HTTPException(404, "Incident not found")
 
     return app

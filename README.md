@@ -2,7 +2,7 @@
 
 Explainable detection over Windows Event and Sysmon logs, with local LLM explanations.
 
-**Status:** Stage 7 of 12 (Ollama integration).
+**Status:** Stage 8 of 12 (RAG).
 
 ## Quick start (Windows PowerShell)
     py -3.12 -m venv .venv

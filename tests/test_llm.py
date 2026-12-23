@@ -27,7 +27,7 @@ def answer(ref, assessment="suspicious"):
     return json.dumps({
         "assessment": assessment, "summary": "s", "why_alerted": "w",
         "observations": [{"statement": "x", "event_ref": ref}], "hypotheses": [],
-        "investigation_steps": ["check"], "remediation_recommendations": []})
+        "investigation_steps": ["check"], "remediation_recommendations": [], "references": []})
 
 
 def test_valid_answer():

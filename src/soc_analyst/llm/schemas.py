@@ -18,6 +18,13 @@ class IncidentAnalysis(BaseModel):
     hypotheses: list[str]
     investigation_steps: list[str] = Field(min_length=1)
     remediation_recommendations: list[str]
+    references: list[str] = Field(description="IDs of reference documents used")
+
+
+class Source(BaseModel):
+    id: str
+    title: str
+    url: str | None = None
 
 
 class Explanation(BaseModel):
@@ -25,3 +32,4 @@ class Explanation(BaseModel):
     model: str
     analysis: IncidentAnalysis | None = None
     error: str | None = None
+    sources: list[Source] = []
