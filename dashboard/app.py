@@ -131,6 +131,10 @@ def investigation(analysis: dict, events: pd.DataFrame) -> None:
             saved[key] = call(
                 "POST", f"/api/analyses/{key[0]}/incidents/{chosen}/explain",
                 timeout=get_settings().llm_timeout_seconds * 2 + 60)
+    if key not in saved:
+        stored = call("GET", f"/api/analyses/{key[0]}/incidents/{chosen}/explanation")
+        if stored:
+            saved[key] = stored
     if key in saved:
         show_explanation(saved[key])
     report = {"analysis_id": key[0], "incident": incident, "ai": saved.get(key)}

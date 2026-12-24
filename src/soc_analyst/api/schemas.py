@@ -5,7 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
-from soc_analyst.api.repository import StoredAnalysis
+from soc_analyst.storage.repository import StoredAnalysis
 
 
 class FromObject(BaseModel):

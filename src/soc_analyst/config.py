@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     log_dir: Path = PROJECT_ROOT / "logs"
     max_upload_mb: int = Field(default=20, gt=0, le=200)
     ollama_base_url: str = "http://127.0.0.1:11434"
+    database_path: Path = PROJECT_ROOT / "data" / "soc.db"
     api_url: str = "http://127.0.0.1:8000"
     knowledge_dir: Path = PROJECT_ROOT / "knowledge_base"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

@@ -2,7 +2,7 @@
 
 Explainable detection over Windows Event and Sysmon logs, with local LLM explanations.
 
-**Status:** Stage 9 of 12 (dashboard).
+**Status:** Stage 10 of 12 (SQLite persistence).
 
 ## Quick start (Windows PowerShell)
     py -3.12 -m venv .venv

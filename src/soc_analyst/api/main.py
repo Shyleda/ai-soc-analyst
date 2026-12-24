@@ -7,7 +7,6 @@ from pathlib import PurePath
 from fastapi import FastAPI, HTTPException, Query, UploadFile
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
-from soc_analyst.api.repository import InMemoryRepository, StoredAnalysis
 from soc_analyst.api.schemas import AnalysisOut, EventOut, IncidentOut, Summary
 from soc_analyst.config import Settings, get_settings
 from soc_analyst.ingestion.models import IngestionError
@@ -17,13 +16,14 @@ from soc_analyst.llm.schemas import Explanation
 from soc_analyst.logging_config import configure_logging
 from soc_analyst.pipeline import analyze
 from soc_analyst.rag.knowledge import KnowledgeBase
+from soc_analyst.storage.repository import SQLiteRepository, StoredAnalysis
 
 
 def create_app(settings: Settings | None = None,
                llm: OllamaClient | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings)
-    repository = InMemoryRepository()
+    repository = SQLiteRepository(settings.database_path)
     llm = llm or OllamaClient(settings.ollama_base_url, settings.ollama_model,
                               settings.llm_timeout_seconds)
     app = FastAPI(title="AI-Powered SOC Analyst", version="0.1.0")
@@ -78,8 +78,17 @@ def create_app(settings: Settings | None = None,
     def explain_incident(analysis_id: str, incident_id: str) -> Explanation:
         for incident in find(analysis_id).result.incidents:
             if incident.incident_id == incident_id:
-                return explain(incident, llm, knowledge)
+                answer = explain(incident, llm, knowledge)
+                if answer.status == "ok":  # keep a good answer if a retry fails
+                    repository.save_explanation(
+                        analysis_id, incident_id, answer.model_dump_json())
+                return answer
         raise HTTPException(404, "Incident not found")
+
+    @app.get("/api/analyses/{analysis_id}/incidents/{incident_id}/explanation")
+    def saved_explanation(analysis_id: str, incident_id: str) -> Explanation | None:
+        body = repository.get_explanation(analysis_id, incident_id)
+        return Explanation.model_validate_json(body) if body else None
 
     return app
 
