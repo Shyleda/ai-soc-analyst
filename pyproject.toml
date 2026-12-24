@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ai-soc-analyst"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2,<3", "pydantic-settings>=2,<3", "pandas>=2.2", "tzdata", "fastapi", "uvicorn", "python-multipart", "chromadb", "sentence-transformers"]
+dependencies = ["pydantic>=2,<3", "pydantic-settings>=2,<3", "pandas>=2.2", "tzdata", "fastapi", "uvicorn", "python-multipart", "chromadb", "sentence-transformers", "streamlit>=1.50", "requests"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
