@@ -19,3 +19,14 @@ def request_json(method: str, base: str, path: str, timeout: int = 60, **kwargs:
     if not response.ok:
         raise ApiError(str(body.get("detail", response.status_code)))
     return body
+
+
+def request_bytes(base: str, path: str) -> bytes:
+    session = requests.Session()
+    session.trust_env = False
+    try:
+        response = session.get(base + path, timeout=60)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise ApiError(f"Could not download the report. ({exc})") from exc
+    return response.content

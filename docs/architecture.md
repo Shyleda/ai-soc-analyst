@@ -17,3 +17,16 @@ flowchart TD
 3. Log content is untrusted input. A command line can carry prompt injection.
 4. Uploaded commands are never executed, and remediation is advice only.
 5. The dashboard calls the API and holds no detection logic.
+
+## Modules
+| Package | Responsibility |
+|---|---|
+| ingestion | Validate and parse files |
+| normalization | One schema, UTC, duplicates |
+| detection / scoring | Rules, correlation, scores |
+| rag / llm | Retrieval, prompt, output validation |
+| storage | SQLite |
+| reporting | PDF |
+| api | HTTP interface used by the dashboard |
+
+`pipeline.py` runs ingestion through scoring. The LLM runs only when requested.

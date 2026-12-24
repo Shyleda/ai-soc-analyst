@@ -1,0 +1,2 @@
+EventID,TimeCreated,Computer,SubjectUserName,NewProcessName,ParentProcessName,CommandLine
+4688,2026-01-15T10:05:00Z,LAB-PC,bob,C:\Windows\System32\notepad.exe,C:\Windows\explorer.exe,notepad.exe notes.txt

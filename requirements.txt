@@ -1,4 +1,5 @@
 # Grows stage by stage. Runtime dependencies are listed in pyproject.toml.
 -e .
 pytest>=8
+pypdf  # reads generated PDFs in tests
 httpx2  # used by the FastAPI test client

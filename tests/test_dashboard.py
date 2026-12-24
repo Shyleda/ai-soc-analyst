@@ -19,6 +19,8 @@ def test_both_pages_render(monkeypatch, tmp_path):
         return client.request(method, path, **kwargs).json()
 
     monkeypatch.setattr(api_client, "request_json", fake)
+    monkeypatch.setattr(api_client, "request_bytes",
+                        lambda base, path: client.get(path).content)
     app = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=60).run()
     assert not app.exception
     assert [m.value for m in app.metric][:3] == ["2", "3", "1"]

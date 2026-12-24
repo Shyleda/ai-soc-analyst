@@ -137,9 +137,14 @@ def investigation(analysis: dict, events: pd.DataFrame) -> None:
             saved[key] = stored
     if key in saved:
         show_explanation(saved[key])
-    report = {"analysis_id": key[0], "incident": incident, "ai": saved.get(key)}
-    st.download_button("Download report (JSON)", json.dumps(report, indent=2),
-                       f"{chosen}.json", "application/json")
+    try:
+        pdf = api_client.request_bytes(
+            get_settings().api_url,
+            f"/api/analyses/{key[0]}/incidents/{chosen}/report.pdf")
+    except api_client.ApiError as exc:
+        st.error(str(exc))
+    else:
+        st.download_button("Download PDF report", pdf, f"{chosen}.pdf", "application/pdf")
 
 
 st.set_page_config(page_title="SOC Analyst", layout="wide")

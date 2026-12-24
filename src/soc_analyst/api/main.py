@@ -4,7 +4,7 @@ There is no authentication, so run it on 127.0.0.1 only.
 """
 from pathlib import PurePath
 
-from fastapi import FastAPI, HTTPException, Query, UploadFile
+from fastapi import FastAPI, HTTPException, Query, Response, UploadFile
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 from soc_analyst.api.schemas import AnalysisOut, EventOut, IncidentOut, Summary
@@ -16,6 +16,7 @@ from soc_analyst.llm.schemas import Explanation
 from soc_analyst.logging_config import configure_logging
 from soc_analyst.pipeline import analyze
 from soc_analyst.rag.knowledge import KnowledgeBase
+from soc_analyst.reporting.pdf import build_report
 from soc_analyst.storage.repository import SQLiteRepository, StoredAnalysis
 
 
@@ -89,6 +90,20 @@ def create_app(settings: Settings | None = None,
     def saved_explanation(analysis_id: str, incident_id: str) -> Explanation | None:
         body = repository.get_explanation(analysis_id, incident_id)
         return Explanation.model_validate_json(body) if body else None
+
+    @app.get("/api/analyses/{analysis_id}/incidents/{incident_id}/report.pdf")
+    def report(analysis_id: str, incident_id: str) -> Response:
+        item = find(analysis_id)
+        for incident in item.result.incidents:
+            if incident.incident_id == incident_id:
+                body = repository.get_explanation(analysis_id, incident_id)
+                saved = Explanation.model_validate_json(body) if body else None
+                return Response(
+                    build_report(incident, item.filename, saved),
+                    media_type="application/pdf",
+                    headers={"Content-Disposition":
+                             f'attachment; filename="{incident.incident_id}.pdf"'})
+        raise HTTPException(404, "Incident not found")
 
     return app
 

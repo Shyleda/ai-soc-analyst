@@ -1,0 +1,7 @@
+[
+ {"EventID": 1, "UtcTime": "2026-02-11 09:00:00.000", "Computer": "LAB-PC", "User": "LAB\\admin",
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\explorer.exe",
+  "CommandLine": "powershell.exe -ExecutionPolicy RemoteSigned -Command Get-Service"},
+ {"EventID": 3, "UtcTime": "2026-02-11 09:00:05.000", "Computer": "LAB-PC", "User": "LAB\\admin",
+  "Image": "C:\\Windows\\System32\\svchost.exe", "DestinationIp": "192.168.1.20", "DestinationPort": "445"}
+]
